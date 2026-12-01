@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="../icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="manifest" href="../site.webmanifest"><meta name="theme-color" content="#13284a">
+<meta charset="utf-8">
+<title>Swing Lab · shared analysis</title>
+<meta name="description" content="A tennis or pickleball swing analyzed with Swing Lab: skeleton, ball tracking, line calls and coaching tips from a phone.">
+<meta property="og:type" content="video.other"><meta property="og:title" content="Watch my swing on Swing Lab">
+<meta property="og:description" content="Analyzed on my phone: ball tracking, line calls and what to fix next.">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://swinglab-app.github.io/hero.jpg"><meta property="og:site_name" content="Swing Lab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* One shared clip: the video first, then what the analysis said, with a standing "get the app" bar and a one-time
+   pop-up that offers the beta (TestFlight) or the waitlist. Always dark: it is a video page. */
+:root{--bg:#0b1830;--panel:#13284a;--ink:#eef2f8;--muted:#a9b6cc;--rule:rgba(255,255,255,.12);--ball:#d7f24b;--fix:#fb923c;
+ --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body);padding-bottom:96px}
+a{color:var(--ball)}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 24px/1 var(--display);letter-spacing:.02em;color:#fff;text-decoration:none}
+.logo i{width:16px;height:16px;border-radius:50%;background:var(--ball)}.logo b{color:var(--ball)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ball);color:#0e1726;font:700 17px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;padding:14px 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;min-height:48px}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}.btn.sm{padding:10px 14px;min-height:40px;font-size:15px}
+.btn:disabled{opacity:.6;cursor:default}
+.media{background:#000;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+.media video,.media img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000}
+.eyebrow{font:600 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ball);margin:20px 0 8px}
+h1{font:800 clamp(32px,6vw,48px)/1.02 var(--display);margin:0 0 6px;text-wrap:balance}
+.cap{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0;padding:16px 0;border-block:1px solid var(--rule)}
+.stats b{display:block;font:800 clamp(28px,6vw,40px)/1 var(--display);color:var(--ball);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:14px}
+.fixes{margin:22px 0 0}.fixes h2{font:800 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.fixes ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:f}
+.fixes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:baseline;counter-increment:f}
+.fixes li::before{content:counter(f);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ball);color:#0e1726;font:800 15px/1 var(--display)}
+.note{color:var(--muted);font-size:14px;margin:22px 0 0}
+.gone{text-align:center;padding:12vh 0}.gone h1{margin-bottom:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(11,24,48,.94);backdrop-filter:blur(8px);border-top:1px solid var(--rule);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
+.bar p{margin:0;font-weight:600;line-height:1.25}.bar small{display:block;color:var(--muted);font-weight:500}
+@media(max-width:480px){.bar p small{display:none}}
+/* the pop-up */
+.veil{position:fixed;inset:0;z-index:10;background:rgba(3,9,20,.7);display:grid;place-items:end center}
+@media(min-width:640px){.veil{place-items:center}}
+.pop{position:relative;width:min(100%,460px);background:var(--panel);border-radius:22px 22px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));display:grid;gap:12px}
+@media(min-width:640px){.pop{border-radius:22px}}
+.pop h2{font:800 32px/1.02 var(--display);margin:0;padding-right:36px}.pop p{margin:0;color:var(--muted)}
+.pop ul{margin:0;padding-left:20px;color:var(--ink)}.pop li{margin:3px 0}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+form{display:grid;gap:10px}
+input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:#0b1830;color:var(--ink)}
+.msg{min-height:1.3em;font-weight:600;margin:0}.msg.err{color:var(--fix)}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--rule)}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+
+<header class="wrap"><a class="logo" href="../" id="home"><i></i>SWING <b>LAB</b></a><a class="btn sm" href="../" id="topCta">Get the app</a></header>
+<main class="wrap" id="main"><p class="cap" id="loading">Loading…</p></main>
+
+<div class="bar" id="bar" hidden><div class="wrap"><p>Analyze your own game<small>Free beta · tennis &amp; pickleball · just your phone</small></p><button class="btn" type="button" id="barCta">Get Swing Lab</button></div></div>
+
+<div class="veil" id="veil" hidden>
+ <div class="pop" role="dialog" aria-modal="true" aria-labelledby="popT">
+  <button class="x" type="button" id="popX" aria-label="Close">×</button>
+  <h2 id="popT">Get this for your own game</h2>
+  <p>Swing Lab turns your phone into a coach. It's free while in beta.</p>
+  <ul><li>Line calls, ball speed and a shot map</li><li>Your swing scored in 5 steps, with the one fix that matters</li><li>Live voice coaching while you practice</li></ul>
+  <a class="btn" id="tf" hidden>Join the beta on iPhone</a>
+  <div class="or" id="or" hidden>or get an email when it opens</div>
+  <form id="f" novalidate>
+   <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email">
+   <select id="sport" aria-label="Sport"><option value="">Sport you play…</option><option>Tennis</option><option>Pickleball</option><option>Both</option></select>
+   <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+   <button class="btn ghost" type="submit" id="go">Sign me up</button>
+   <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <div id="done" hidden><p><b style="color:var(--ink)">You're on the list.</b> We'll email you when your spot opens.</p></div>
+ </div>
+</div>
+
+<script>
+const CFG = {"supabaseUrl":"https://htpnmpberquxoirxkurt.supabase.co","anonKey":"sb_publishable_lEGubaZvAq-S90OFSYawWg_BiKMtaOv","testflightUrl":"","waitlist":"https://htpnmpberquxoirxkurt.supabase.co/functions/v1/waitlist"};   // { supabaseUrl, anonKey, testflightUrl, waitlist }
+const $ = s => document.querySelector(s), el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e };
+const id = new URLSearchParams(location.search).get('id') || '';
+let ref = 'share';
+
+/* ---------- the pop-up: shown once per visit, after the clip has played through or 8 s, whichever first ---------- */
+let shown = false;
+function pop() { if (shown) return; shown = true; openPop() }
+function openPop() { $('#veil').hidden = false; ($('#tf').hidden ? $('#email') : $('#tf')).focus() }
+function closePop() { $('#veil').hidden = true }
+$('#popX').onclick = closePop; $('#veil').onclick = e => { if (e.target.id === 'veil') closePop() };
+addEventListener('keydown', e => { if (e.key === 'Escape') closePop() });
+$('#barCta').onclick = openPop; $('#topCta').onclick = e => { e.preventDefault(); openPop() };
+if (CFG.testflightUrl) { $('#tf').href = CFG.testflightUrl; $('#tf').hidden = false; $('#or').hidden = false }
+const say = (t, err) => { $('#msg').textContent = t; $('#msg').classList.toggle('err', !!err) };
+$('#f').onsubmit = async e => {
+ e.preventDefault();
+ const email = $('#email').value.trim();
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Enter an email address like you@example.com.', true); $('#email').focus(); return }
+ if (!CFG.waitlist) { say('Sign-ups open soon.', true); return }
+ $('#go').disabled = true; say('Saving…');
+ try {
+  const r = await fetch(CFG.waitlist, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, sport: $('#sport').value, website: $('#hp').value, source: ref + ':' + id }) });
+  if (!r.ok) throw 0;
+  $('#f').hidden = true; $('#done').hidden = false; say('');
+ } catch (err) { say('That didn\'t go through. Check your connection and try again.', true); $('#go').disabled = false }
+};
+
+/* ---------- the shared clip ---------- */
+function gone(t, sub) {
+ $('#main').replaceChildren((() => { const d = el('div', 'gone'); d.append(el('h1', null, t), el('p', 'cap', sub)); const b = el('button', 'btn', 'Get Swing Lab'); b.type = 'button'; b.style.marginTop = '22px'; b.onclick = openPop; d.append(b); return d })());
+ $('#bar').hidden = true;
+}
+async function load() {
+ if (!/^[A-Za-z0-9]{10}$/.test(id)) return gone('Link not found', 'Check that the whole link was copied.');
+ if (!CFG.supabaseUrl) return gone('Shared links open soon', 'This page is a preview.');
+ let row = null;
+ try {
+  const r = await fetch(CFG.supabaseUrl + '/rest/v1/rpc/get_share', { method: 'POST', headers: { apikey: CFG.anonKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ share_id: id }) });
+  if (!r.ok) throw 0; row = (await r.json())[0] || null;
+ } catch (e) { return gone('Couldn\'t load this video', 'Check your connection and reload the page.') }
+ if (!row) return gone('This link has expired', 'Shared videos stay up for 30 days, or until the person who shared it deletes it.');
+ if (row.ref && /^[a-z0-9]{1,12}$/i.test(row.ref)) ref = row.ref;
+ const src = CFG.supabaseUrl + '/storage/v1/object/public/shares/' + row.path.split('/').map(encodeURIComponent).join('/');
+ const media = el('div', 'media');
+ if (row.kind === 'video') {
+  const v = el('video'); v.src = src; v.controls = true; v.playsInline = true; v.muted = true; v.autoplay = true; v.preload = 'metadata';
+  v.addEventListener('ended', pop); v.setAttribute('aria-label', row.title || 'Shared analysis video'); media.append(v);
+ } else { const i = el('img'); i.src = src; i.alt = row.title || 'Shared analysis picture'; media.append(i) }
+ const d = row.details || {}, kids = [media, el('p', 'eyebrow', row.title || 'Swing Lab analysis'), el('h1', null, row.caption || d.head || 'My analysis')];
+ if (d.sub) kids.push(el('p', 'cap', d.sub));
+ const stats = (d.stats || []).filter(s => Array.isArray(s) && s[0]).slice(0, 3);
+ if (stats.length) { const s = el('div', 'stats'); stats.forEach(([v, l]) => { const c = el('div'); c.append(el('b', null, String(v)), el('span', null, String(l || ''))); s.append(c) }); kids.push(s) }
+ const fixes = (d.fixes || []).filter(Boolean).slice(0, 3);
+ if (fixes.length) { const f = el('div', 'fixes'), ol = el('ol'); f.append(el('h2', null, 'Working on')); fixes.forEach(t => ol.append(el('li', null, String(t)))); f.append(ol); kids.push(f) }
+ const days = Math.max(0, Math.ceil((new Date(row.expires_at) - Date.now()) / 864e5));
+ kids.push(el('p', 'note', `Analyzed on a phone with Swing Lab. This link works for ${days} more day${days === 1 ? '' : 's'}.`));
+ $('#main').replaceChildren(...kids); $('#bar').hidden = false;
+ document.title = (row.caption || row.title || 'Shared analysis') + ' · Swing Lab';
+ setTimeout(pop, 8000);
+}
+load();
+</script>

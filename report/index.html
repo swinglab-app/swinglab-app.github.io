@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="manifest" href="../site.webmanifest"><meta name="theme-color" content="#13284a">
+<meta charset="utf-8">
+<title>Swing Lab Session Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: a coach's session report. Summary first (what was tracked, the one focus), then three fixes, each
+   pairing what the video showed with a diagram, the drill and a number to beat next time. */
+:root{
+ --bg:#ffffff;--ink:#0e1726;--muted:#5b6678;--rule:#e4e8ef;--soft:#f3f5f9;
+ --navy:#13284a;--court:#2a5db4;--ball:#d7f24b;--good:#15803d;--fix:#c2410c;
+ --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b111c;--ink:#eef2f8;--muted:#9aa6b8;--rule:#1f2a3c;--soft:#121b2a;--good:#4ade80;--fix:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b111c;--ink:#eef2f8;--muted:#9aa6b8;--rule:#1f2a3c;--soft:#121b2a;--good:#4ade80;--fix:#fb923c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;text-wrap:balance}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+header{background:var(--navy);color:#fff;padding-block:clamp(26px,5vw,48px)}
+.tag{display:inline-block;font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--ball);color:#0e1726;padding:6px 10px;border-radius:999px}
+header h1{font-size:clamp(44px,7vw,76px);font-weight:800;margin:14px 0 6px}
+header h1 b{color:var(--ball)}
+header p{margin:0;color:#c9d5ea}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{border-top:2px solid rgba(255,255,255,.25);padding-top:10px}
+.stats b{display:block;font:800 clamp(34px,5vw,48px)/1 var(--display);color:var(--ball);font-variant-numeric:tabular-nums}
+.stats span{color:#c9d5ea;font-size:15px}
+.focus{margin-top:26px;background:rgba(255,255,255,.08);border-radius:12px;padding:16px 18px}
+.focus b{color:var(--ball)}
+main section{padding-block:clamp(36px,6vw,64px);border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(32px,4.4vw,46px);font-weight:800;margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:60ch}
+.fix{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start;padding-block:26px;border-top:1px solid var(--rule)}
+.fix:first-of-type{border-top:0}
+@media(max-width:780px){.fix{grid-template-columns:minmax(0,1fr)}}
+.num{font:800 18px/1 var(--display);color:var(--fix);letter-spacing:.06em;text-transform:uppercase}
+.fix h3{font-size:34px;margin:6px 0 12px}
+.fix dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:0}
+.fix dt{font-weight:600;color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.fix dd{margin:0}
+.target{display:inline-block;margin-top:14px;background:var(--soft);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.target b{color:var(--good)}
+figure{margin:0;background:var(--soft);border-radius:14px;padding:16px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.good{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:780px){.good{grid-template-columns:minmax(0,1fr)}}
+.good div{border-top:2px solid var(--good);padding-top:12px}
+.good h3{font-size:24px;margin-bottom:4px}
+.good p{margin:0;color:var(--muted)}
+.plan{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.plan li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:baseline;padding:14px 16px;background:var(--soft);border-radius:12px}
+.plan li b{font:800 24px/1 var(--display);font-variant-numeric:tabular-nums}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:780px){.how{grid-template-columns:minmax(0,1fr)}}
+.how h3{font-size:22px;margin-bottom:4px}
+.how p{margin:0;color:var(--muted);font-size:15px}
+.note{font-size:13px;color:var(--muted);padding-block:22px 40px}
+/* diagram colours follow the theme */
+.d-ink{stroke:var(--ink)}.d-mute{stroke:var(--muted)}.d-fix{stroke:var(--fix)}.d-good{stroke:var(--good)}
+.t-ink{fill:var(--ink)}.t-mute{fill:var(--muted)}.t-fix{fill:var(--fix)}.t-good{fill:var(--good)}
+</style>
+
+<header>
+ <div class="wrap">
+  <span class="tag">Example report</span>
+  <h1>Session <b>report</b></h1>
+  <p>Club player, around NTRP 3.0 · 30 seconds of match play · phone on the back fence, indoor hard court</p>
+  <div class="stats">
+   <div><b>14</b><span>shots tracked</span></div>
+   <div><b>4</b><span>rallies</span></div>
+   <div><b>8</b><span>of your swings analyzed</span></div>
+   <div><b>3</b><span>things to work on</span></div>
+  </div>
+  <div class="focus"><b>Focus next session:</b> turn your shoulders before you swing. It's the change that will add the most pace and control to your forehand.</div>
+ </div>
+</header>
+
+<main>
+ <section>
+  <div class="wrap">
+   <h2>What to work on</h2>
+   <p class="sub">In order of how much each one will help. Each fix links to the moment in your video, a drill, and a number to beat next time.</p>
+
+   <div class="fix">
+    <div>
+     <span class="num">Fix 1 · Forehand</span>
+     <h3>Turn your shoulders, not just your arm</h3>
+     <dl>
+      <dt>We saw</dt><dd>On your forehands at 0:10 and 0:24, the racket goes back with your arm while your chest still faces the net. The swing then comes mostly from the arm.</dd>
+      <dt>Why</dt><dd>A full shoulder turn stores energy you release into the ball. It gives easier pace and more control, with less strain on your arm.</dd>
+      <dt>Drill</dt><dd><b>Catch the ball.</b> Have a partner feed to your forehand. Turn sideways and catch it with your non-hitting hand pointing at the ball. 2 × 10, then add the racket.</dd>
+     </dl>
+     <span class="target">Next session: back to the net on <b>7 of 10</b> forehand take-backs</span>
+    </div>
+    <figure>
+     <svg viewBox="0 0 320 200" role="img" aria-label="Top-down view of the shoulder line: yours turns about 30 degrees, the target is 80 to 90 degrees">
+      <line x1="10" y1="22" x2="310" y2="22" class="d-mute" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="160" y="14" text-anchor="middle" class="t-mute" font-size="11">net</text>
+      <!-- yours -->
+      <g transform="translate(85 120)">
+       <circle r="46" fill="none" class="d-mute" stroke-width="1" stroke-dasharray="3 4"/>
+       <line x1="-40" y1="-23" x2="40" y2="23" class="d-fix" stroke-width="7" stroke-linecap="round"/>
+       <circle r="9" class="t-fix"/>
+       <path d="M -38 0 A 38 38 0 0 1 -33 -19" fill="none" class="d-fix" stroke-width="2"/>
+       <text y="70" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">Yours ≈ 30°</text>
+      </g>
+      <!-- target -->
+      <g transform="translate(235 120)">
+       <circle r="46" fill="none" class="d-mute" stroke-width="1" stroke-dasharray="3 4"/>
+       <line x1="-8" y1="-45" x2="8" y2="45" class="d-good" stroke-width="7" stroke-linecap="round"/>
+       <circle r="9" class="t-good"/>
+       <text y="70" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">Target 80–90°</text>
+      </g>
+     </svg>
+     <figcaption>Shoulder line at the end of the take-back, seen from above. Angles are illustrative for this example.</figcaption>
+    </figure>
+   </div>
+
+   <div class="fix">
+    <div>
+     <span class="num">Fix 2 · Groundstrokes</span>
+     <h3>Get lower into the ball</h3>
+     <dl>
+      <dt>We saw</dt><dd>On most groundstrokes you stay fairly upright, with straight legs at contact. You bent well on the stretched forehand at 0:25, so the range is there.</dd>
+      <dt>Why</dt><dd>Bending, then pushing up through the shot lifts the ball with topspin and depth without swinging harder.</dd>
+      <dt>Drill</dt><dd><b>Low finish.</b> In a rally, finish each shot slightly lower than you started, 20 balls in a row. With a knee brace, keep the bend comfortable and check with your coach or physio.</dd>
+     </dl>
+     <span class="target">Next session: visible knee bend at contact on <b>6 of 10</b> groundstrokes</span>
+    </div>
+    <figure>
+     <svg viewBox="0 0 320 200" role="img" aria-label="Side view of the legs at contact: nearly straight now, the target is a bend of about 30 degrees">
+      <line x1="10" y1="182" x2="310" y2="182" class="d-mute" stroke-width="2"/>
+      <!-- yours: nearly straight leg -->
+      <g class="d-fix" stroke-width="6" stroke-linecap="round" fill="none">
+       <line x1="80" y1="40" x2="84" y2="110"/><line x1="84" y1="110" x2="82" y2="180"/>
+      </g>
+      <circle cx="84" cy="110" r="6" class="t-fix"/>
+      <text x="84" y="28" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">Yours ≈ 10°</text>
+      <!-- target: bent knee -->
+      <g class="d-good" stroke-width="6" stroke-linecap="round" fill="none">
+       <line x1="230" y1="62" x2="252" y2="122"/><line x1="252" y1="122" x2="236" y2="180"/>
+      </g>
+      <circle cx="252" cy="122" r="6" class="t-good"/>
+      <path d="M 246 106 A 18 18 0 0 1 248 139" fill="none" class="d-good" stroke-width="2"/>
+      <text x="240" y="50" text-anchor="middle" class="t-ink" font-size="13" font-weight="600">Target 25–40°</text>
+     </svg>
+     <figcaption>Knee bend at contact, shown from the side. Angles are illustrative for this example.</figcaption>
+    </figure>
+   </div>
+
+   <div class="fix">
+    <div>
+     <span class="num">Fix 3 · Movement</span>
+     <h3>Recover to the middle after every shot</h3>
+     <dl>
+      <dt>We saw</dt><dd>After the wide forehand around 0:20, you walked back instead of recovering, which left the open court for your opponent's next ball.</dd>
+      <dt>Why</dt><dd>Recovering toward the center mark halves the distance to the next ball and gives you time to set up the turn from Fix 1.</dd>
+      <dt>Drill</dt><dd><b>Two steps and a hop.</b> After every shot, take two or three quick steps back toward the middle and a small split-step hop as your opponent hits.</dd>
+     </dl>
+     <span class="target">Next session: within <b>1 m</b> of the center mark before the opponent hits</span>
+    </div>
+    <figure>
+     <svg viewBox="0 0 320 200" role="img" aria-label="Your half of the court from above: after the wide forehand you stayed near the sideline; the target is to recover to the center mark">
+      <rect x="40" y="20" width="240" height="160" rx="4" fill="#2a5db4"/>
+      <g stroke="#fff" stroke-width="2" fill="none"><rect x="40" y="20" width="240" height="160"/><line x1="70" y1="20" x2="70" y2="180"/><line x1="250" y1="20" x2="250" y2="180"/><line x1="70" y1="78" x2="250" y2="78"/><line x1="160" y1="20" x2="160" y2="78"/><line x1="160" y1="172" x2="160" y2="180"/></g>
+      <text x="160" y="14" text-anchor="middle" class="t-mute" font-size="11">net</text>
+      <circle cx="272" cy="160" r="8" fill="#d7f24b" stroke="#0e1726" stroke-width="1.5"/>
+      <text x="272" y="196" text-anchor="middle" class="t-ink" font-size="12" font-weight="600">wide forehand</text>
+      <path d="M 268 160 C 250 166 240 170 232 172" fill="none" stroke="#fb923c" stroke-width="3"/>
+      <circle cx="230" cy="172" r="6" fill="#fb923c"/>
+      <path d="M 262 158 C 230 150 190 160 164 172" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="7 5"/>
+      <circle cx="160" cy="176" r="6" fill="#4ade80"/>
+      <text x="198" y="138" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="600">recover here</text>
+     </svg>
+     <figcaption>Orange: where you were for the next ball. Green: where to recover. Positions approximate.</figcaption>
+    </figure>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <h2>Going well</h2>
+   <div class="good" style="margin-top:20px">
+    <div><h3>You chase down wide balls</h3><p>You got to the wide forehand at 0:20 and still made a full swing.</p></div>
+    <div><h3>Two backhands</h3><p>You hit both topspin and slice backhands, which gives you options under pressure.</p></div>
+    <div><h3>Full follow-through</h3><p>Your forehand finishes across the body rather than stopping short.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <h2>Next session, 15 minutes</h2>
+   <ol class="plan" style="margin-top:20px">
+    <li><b>5 min</b><span>Catch-the-ball turns, forehand side (Fix 1)</span></li>
+    <li><b>5 min</b><span>Rally with a low finish on every shot (Fix 2)</span></li>
+    <li><b>5 min</b><span>Crosscourt rally with recovery steps and a split step (Fix 3)</span></li>
+   </ol>
+  </div>
+ </section>
+
+ <section style="border-bottom:0">
+  <div class="wrap">
+   <h2>How this report was made</h2>
+   <div class="how" style="margin-top:20px">
+    <div><h3>Ball tracking</h3><p>A neural network finds the ball in every frame and marks each hit and bounce.</p></div>
+    <div><h3>Body tracking</h3><p>AI pose tracking follows 33 points on the body to find your swings and how you move.</p></div>
+    <div><h3>Coaching</h3><p>Each swing is compared with target ranges, and the gaps that matter most become your three fixes.</p></div>
+   </div>
+   <p class="note">Example report built from 30 seconds of a public club-match video. Shot, rally and swing counts come from Swing Lab's analysis. The technique findings were reviewed by eye, and the diagram angles are illustrative; automatic technique measurement from behind the baseline is still in development.</p>
+  </div>
+ </section>
+</main>

@@ -1,0 +1,23 @@
+/* Shared look for the policy and support pages: same tokens as the landing page. */
+:root{--bg:#fff;--ink:#0e1726;--muted:#5b6678;--rule:#e4e8ef;--soft:#f3f5f9;--navy:#13284a;--ball:#d7f24b;
+ --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b111c;--ink:#eef2f8;--muted:#9aa6b8;--rule:#1f2a3c;--soft:#121b2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b111c;--ink:#eef2f8;--muted:#9aa6b8;--rule:#1f2a3c;--soft:#121b2a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+header{background:var(--navy);color:#fff;padding-block:22px}
+header a{color:#fff;text-decoration:none;font:800 28px/1 var(--display);letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px}
+header img{border-radius:8px;display:block}
+header a span{color:var(--ball)}
+main{padding-block:40px 64px}
+h1,h2{font-family:var(--display);line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,56px);font-weight:800}
+h2{font-size:28px;font-weight:800;margin-top:34px}
+.upd{color:var(--muted);margin-top:6px}
+p,li{max-width:68ch}
+a{color:inherit}
+.box{background:var(--soft);border-radius:12px;padding:14px 18px;margin-top:20px}
+dt{font-weight:600;margin-top:14px}dd{margin:4px 0 0}
+footer{border-top:1px solid var(--rule);padding-block:22px;color:var(--muted);font-size:14px}
+footer a{margin-right:16px}

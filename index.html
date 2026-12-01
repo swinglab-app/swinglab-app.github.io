@@ -1,0 +1,309 @@
+<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icons/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#13284a">
+<meta charset="utf-8">
+<title>Swing Lab</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Join me on Swing Lab"><meta property="og:description" content="Line calls, ball speed, technique scores and a live swing coach from your phone. Free beta for tennis and pickleball."><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://swinglab-app.github.io/"><meta property="og:image" content="https://swinglab-app.github.io/hero.jpg"><meta property="og:image:width" content="1536"><meta property="og:image:height" content="1024">
+<meta name="description" content="AI line calls, ball speed and technique feedback from the phone on your fence. Early access for tennis and pickleball.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: one photo does the selling. The court photo is the hero, with the name over the dark trees and a
+   light tracking overlay on the ball; below it, three short rows (what you get, how it works, sign up). */
+:root{
+ --bg:#ffffff;
+ --ink:#0e1726;
+ --muted:#5b6678;
+ --rule:#e4e8ef;
+ --soft:#f3f5f9;        /* quiet panels */
+ --navy:#13284a;        /* court navy, from the photo */
+ --ball:#d7f24b;        /* optic yellow: buttons and the ball only */
+ --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+ --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b111c;--ink:#eef2f8;--muted:#9aa6b8;--rule:#1f2a3c;--soft:#121b2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b111c;--ink:#eef2f8;--muted:#9aa6b8;--rule:#1f2a3c;--soft:#121b2a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1;margin:0;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ball);color:#0e1726;font:700 18px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;padding:15px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.04)}
+.btn:disabled{opacity:.6;cursor:default}
+
+/* hero: the photo at its own aspect ratio, so the overlay stays on the ball */
+.hero{background:var(--navy);color:#fff}
+.shot{position:relative;max-width:min(1440px,128vh);margin:0 auto;aspect-ratio:1536/1024;overflow:hidden} /* width capped by height so the whole photo fits one screen */
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,14,28,.8) 0%,rgba(6,14,28,.35) 30%,rgba(6,14,28,0) 52%)}
+.track{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.copy{position:absolute;z-index:3;left:clamp(16px,5vw,64px);top:clamp(18px,4vw,48px);max-width:560px}
+h1{font-size:clamp(64px,10vw,132px);font-weight:800;letter-spacing:-.01em}
+h1 b{color:var(--ball)}
+.copy p{font-size:clamp(18px,1.9vw,22px);margin:10px 0 18px;color:#e6edf8;max-width:38ch}
+.chip{position:absolute;z-index:3;transform:translate(-50%,-100%);background:rgba(10,18,32,.82);color:#fff;font:600 13px/1 var(--body);padding:7px 10px;border-radius:999px;white-space:nowrap}
+.chip b{color:var(--ball);font-weight:600}
+.call{position:absolute;z-index:3;right:clamp(12px,3vw,40px);bottom:clamp(12px,3vw,36px);background:rgba(255,255,255,.95);color:#0e1726;border-radius:14px;padding:12px 16px;display:grid;gap:2px;min-width:180px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.call .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5b6678}
+.call .v{font:800 28px/1 var(--display);color:#15803d}
+.call .s{font-size:13px;color:#5b6678}
+.cue{position:absolute;z-index:3;transform:translate(0,-50%);font:600 13px/1 var(--body);padding:7px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.cue.ok{background:rgba(255,255,255,.95);color:#15803d}
+.cue.fix{background:#fb923c;color:#1a0f05}
+.ex{position:absolute;z-index:3;right:clamp(12px,2vw,24px);top:clamp(12px,2vw,20px);font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#e6edf8;background:rgba(10,18,32,.6);padding:6px 9px;border-radius:999px}
+.coach{background:#0d1d38;border-top:1px solid rgba(255,255,255,.08)}
+.coach .wrap{display:grid;grid-template-columns:auto minmax(0,1.6fr) minmax(0,.9fr);gap:clamp(16px,3vw,40px);align-items:center;padding-block:22px}
+@media(max-width:860px){.coach .wrap{grid-template-columns:minmax(0,1fr);gap:14px}}
+.coach .who{display:grid;gap:4px}
+.coach .badge{justify-self:start;font:600 12px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--ball);color:#0e1726;padding:6px 10px;border-radius:999px}
+.coach .who b{font:800 26px/1 var(--display)}
+.coach .muted{color:#9fb0cc;font-size:14px}
+.coach h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:6px}
+.coach p{margin:0;color:#cfd9ea;max-width:62ch}
+.coach .drill{display:grid;gap:3px;border-left:2px solid rgba(255,255,255,.15);padding-left:16px}
+@media(max-width:860px){.coach .drill{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}}
+.coach .drill .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ball)}
+.coach .drill b{font-size:18px}
+.coach .more{margin-top:8px;color:var(--ball);font-weight:600;font-size:15px;text-decoration:none}
+.coach .more:hover{text-decoration:underline}
+/* phones: text above the photo, overlay cards hidden to keep it clean */
+@media (max-width:720px){
+ .shot{aspect-ratio:auto;overflow:visible;display:flex;flex-direction:column;max-width:none}
+ .copy{order:-1}
+ .shot::before{display:none}
+ .shot img{position:static;height:auto}
+ .track{inset:auto 0 0 0;height:auto;aspect-ratio:1536/1024}
+ .copy{position:static;padding:28px 16px 22px;max-width:none}
+ .chip,.cue{display:none}
+ .ex{top:auto;bottom:10px}
+}
+
+/* sections */
+section{padding-block:clamp(44px,7vw,84px)}
+.lead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(34px,4.4vw,50px);font-weight:800}
+.lead p{margin:0;color:var(--muted);max-width:42ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:0;padding:0}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr);gap:20px}}
+.three h3{font-size:26px;margin-bottom:6px}
+.three p{margin:0;color:var(--muted)}
+.feat{padding-top:16px;border-top:2px solid var(--ink)}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.step span{font:800 30px/1 var(--display);color:var(--muted);grid-row:span 2}
+.band{background:var(--soft)}
+.ai{background:var(--navy);color:#fff}
+.ai .lead p{color:#b9c6dc}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid rgba(255,255,255,.14)}
+@media(max-width:760px){.stats{grid-template-columns:minmax(0,1fr);gap:14px}}
+.stats dt{font:800 clamp(44px,6vw,68px)/1 var(--display);color:var(--ball);font-variant-numeric:tabular-nums}
+.stats dd{margin:6px 0 0;color:#d8e1f0;max-width:24ch}
+.ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+@media(max-width:760px){.ai-grid{grid-template-columns:minmax(0,1fr)}}
+.ai-grid h3{font-size:26px;margin-bottom:6px}
+.ai-grid p{margin:0;color:#b9c6dc;max-width:46ch}
+
+/* form */
+.join .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+.join .intro p{color:var(--muted);max-width:38ch}
+form{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+label,.lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input[type=email],select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-weight:500;margin:0;display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;padding:8px 14px;cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips label:has(input:focus-visible){outline:3px solid var(--ball);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.check input{margin-top:5px}
+.msg{margin:0;font-weight:600;min-height:1.4em}
+.msg.err{color:#c2410c}
+.done h3{font-size:34px;margin-bottom:6px}
+.done p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding-block:22px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+</style>
+
+<style>.invited{background:var(--ball,#d7f24b);color:#0e1726;text-align:center;font:600 16px/1.3 system-ui,sans-serif;padding:10px 16px}.btn.ghost{background:rgba(255,255,255,.16);color:#fff}</style>
+<div class="invited" id="invited" hidden>A friend invited you to Swing Lab. Leave your email below to get in.</div>
+<script>if (new URLSearchParams(location.search).get('ref')) document.getElementById('invited').hidden = false</script>
+<header class="hero">
+ <div class="shot">
+  <img src="hero.jpg" alt="A player hits a forehand on a blue hard court while his opponent waits at the far baseline." width="1536" height="1024">
+  <!-- tracking overlay in the photo's own pixel space (1536×1024) -->
+  <svg class="track" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <path d="M1078 205 Q 1010 250 918 394" fill="none" stroke="#d7f24b" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".9"/>
+   <circle cx="918" cy="394" r="24" fill="none" stroke="#d7f24b" stroke-width="4"/>
+   <g class="skel" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85">
+    <path d="M355 475 L530 500 M355 475 L305 500 L330 455 M530 500 L610 520 L680 498 M355 475 L390 640 M530 500 L475 650 M390 640 L475 650 M390 640 L405 790 L330 880 L295 940 M475 650 L505 740 L520 845 L585 875"/>
+    <path d="M680 498 L760 482" stroke="#d7f24b" stroke-width="4" stroke-dasharray="3 8"/>
+   </g>
+   <g fill="#d7f24b" stroke="#0e1726" stroke-width="2.5">
+    <circle cx="465" cy="410" r="9"/><circle cx="355" cy="475" r="9"/><circle cx="530" cy="500" r="9"/><circle cx="305" cy="500" r="8"/><circle cx="330" cy="455" r="8"/><circle cx="610" cy="520" r="9"/><circle cx="680" cy="498" r="10"/>
+    <circle cx="390" cy="640" r="9"/><circle cx="475" cy="650" r="9"/><circle cx="405" cy="790" r="9"/><circle cx="330" cy="880" r="8"/><circle cx="520" cy="845" r="8"/>
+   </g>
+   <circle cx="505" cy="740" r="13" fill="#fb923c" stroke="#ffffff" stroke-width="3"/>
+   <path d="M 488 712 A 34 34 0 0 1 520 768" fill="none" stroke="#fb923c" stroke-width="4"/>
+  </svg>
+  <span class="cue ok" style="left:44.3%;top:43.2%">✓ Contact out in front</span>
+  <span class="cue ok" style="left:39.7%;top:54.8%">✓ Full arm extension</span>
+  <span class="cue fix" style="left:35.6%;top:73.6%">Front knee 15° · bend to 30°</span>
+  <span class="ex">Example analysis</span>
+  <span class="chip" style="left:59.8%;top:34.5%"><b>58 mph</b> · tracked</span>
+  <div class="copy">
+   <h1>Swing <b>Lab</b></h1>
+   <p>AI line calls, ball speed, technique scores and a live swing coach, from the phone you already have.</p>
+   <a class="btn" href="#join">Get early access</a>
+  </div>
+ </div>
+ <div class="coach">
+  <div class="wrap">
+   <div class="who"><span class="badge">AI coach</span><b>Forehand</b><span class="muted">from this swing</span></div>
+   <div class="tip"><h3>Great contact. Next: sit lower into the ball.</h3><p>You meet the ball out in front with a full arm, but your front leg is nearly straight. Bend that knee to about 30° and push up through the shot for easier topspin and depth.</p></div>
+   <div class="drill"><span class="k">Drill</span><b>Low-finish rally</b><span class="muted">20 balls, finish each one a little lower than you started</span><a class="more" href="report/" target="_blank" rel="noopener">See a full example session report →</a></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section>
+  <div class="wrap">
+   <div class="lead"><h2>What you get</h2><p>Tennis and pickleball. No sensors, just the phone you already have.</p></div>
+   <div class="three">
+    <div class="feat"><h3>Rally</h3><p>Bounces called in or out, and &ldquo;too close to call&rdquo; when the camera can&rsquo;t tell. Plus ball speed and a shot map of where every ball landed.</p></div>
+    <div class="feat"><h3>Technique</h3><p>Your swing scored stroke by stroke, with the one fix that matters most.</p></div>
+    <div class="feat"><h3>Live coach</h3><p>Swing in front of your phone and hear which of five steps to fix, right after each swing.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="ai" id="ai">
+  <div class="wrap">
+   <div class="lead"><h2>AI that watches like a coach</h2><p>Trained models, not guesswork. They run on your device, so your video stays there unless you choose to share it.</p></div>
+   <dl class="stats">
+    <div><dt>33</dt><dd>body points tracked through every swing</dd></div>
+    <div><dt>~20,000</dt><dd>labeled tennis frames behind the ball tracker</dd></div>
+    <div><dt>1,000+</dt><dd>labeled hits and bounces behind the shot detector</dd></div>
+   </dl>
+   <div class="ai-grid">
+    <div><h3>Finds the ball</h3><p>A neural network spots the ball in every frame, even when it's a few pixels wide and blurred.</p></div>
+    <div><h3>Reads your body</h3><p>AI pose tracking measures shoulder turn, hip–shoulder separation, knee bend, contact height and follow-through.</p></div>
+    <div><h3>Knows every contact</h3><p>A second model marks each hit and bounce, so every shot gets its own call, speed and spot on the map.</p></div>
+    <div><h3>Coaches the fix</h3><p>Each swing is scored against target ranges for its stroke, then turned into one plain next step.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap">
+   <div class="lead"><h2>How it works</h2></div>
+   <ol class="three">
+    <li class="step"><span>1</span><h3>Set up</h3><p>Phone on the back fence, about 2.5 m (8 ft) high, for rallies. Side-on for technique and the live coach.</p></li>
+    <li class="step"><span>2</span><h3>Play</h3><p>Rally, drill or play a set. Record in the app or upload a clip.</p></li>
+    <li class="step"><span>3</span><h3>Review and share</h3><p>Calls, map, speed and what to fix first. Send friends a link to watch it. Video stays on your phone unless you share it.</p></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="join" id="join">
+  <div class="wrap">
+   <div class="intro">
+    <h2>Get early access</h2>
+    <p>We're letting players and coaches in a few at a time, free while we test. We'll only email you about Swing Lab.</p>
+   </div>
+   <div>
+    <form id="f" novalidate>
+     <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+     <div class="row">
+      <div><label for="sport">Sport</label><select id="sport" name="sport" required><option value="">Choose…</option><option>Tennis</option><option>Pickleball</option><option>Both</option></select></div>
+      <div><label for="role">You are a…</label><select id="role" name="role" required><option value="">Choose…</option><option>Player</option><option>Coach</option><option>Parent of a junior</option><option>Club or academy</option></select></div>
+     </div>
+     <fieldset>
+      <legend class="lab">Your phone</legend>
+      <div class="chips">
+       <label><input type="radio" name="phone" value="iPhone"> iPhone</label>
+       <label><input type="radio" name="phone" value="Android"> Android</label>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend class="lab">If it worked well, what would you pay a month?</legend>
+      <div class="chips">
+       <label><input type="radio" name="price" value="0"> Free only</label>
+       <label><input type="radio" name="price" value="5"> Up to $5</label>
+       <label><input type="radio" name="price" value="10"> $5–10</label>
+       <label><input type="radio" name="price" value="15"> $10–15</label>
+       <label><input type="radio" name="price" value="16"> $15+</label>
+      </div>
+     </fieldset>
+     <label class="check"><input type="checkbox" id="talk" name="talk"> I'm happy to do a 20-minute call about how I practice.</label>
+     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" id="hp">
+     <p class="msg" id="msg" role="status" aria-live="polite"></p>
+     <div><button class="btn" id="go" type="submit">Join the list</button></div>
+    </form>
+    <div class="done" id="done" hidden>
+     <h3>You're on the list.</h3>
+     <p>We'll email you when your spot opens.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a> · © 2026 Swing Lab</div></footer>
+
+<script>
+/* Where sign-ups go:
+   1. ENDPOINT set (when this page is hosted on your own site): POST as JSON to a form service such as
+      Formspree or Basin. Paste your form's URL here.
+   2. No ENDPOINT, inside a claude.ai artifact: saved in the artifact's database for people you've shared it
+      with as Contributor (outside visitors can't write there).
+   3. Neither: the form explains that sign-ups open on the live site. */
+const ENDPOINT = "https://htpnmpberquxoirxkurt.supabase.co/functions/v1/waitlist";
+
+const $ = s => document.querySelector(s);
+const form = $('#f'), msg = $('#msg'), go = $('#go');
+let store = null;
+
+(async () => {
+ if (ENDPOINT || !window.claude?.use) return;
+ try {
+  const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+  const id = db && user ? await user.id() : null;
+  if (!db || !id) return;
+  store = { db, id };
+  const mine = await db.doc('waitlist/' + id).get();
+  if (mine.exists) { form.hidden = true; $('#done').hidden = false; }
+ } catch (e) { store = null; }
+})();
+
+const say = (t, err) => { msg.textContent = t; msg.classList.toggle('err', !!err); };
+
+form.addEventListener('submit', async e => {
+ e.preventDefault();
+ const email = $('#email').value.trim(), sport = $('#sport').value, role = $('#role').value;
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Enter an email address like you@example.com.', true); $('#email').focus(); return; }
+ if (!sport) { say('Choose the sport you play.', true); $('#sport').focus(); return; }
+ if (!role) { say('Tell us whether you play, coach or run a club.', true); $('#role').focus(); return; }
+ const pick = n => { const r = form.querySelector('input[name=' + n + ']:checked'); return r ? r.value : null; };
+ const price = pick('price');
+ const entry = { email, sport, role, phone: pick('phone') || '', pay_per_month: price == null ? null : Number(price),
+  happy_to_talk: $('#talk').checked, website: $('#hp').value, source: new URLSearchParams(location.search).get('ref') || 'site', at: new Date().toISOString() };
+ go.disabled = true; say('Saving…');
+ try {
+  if (ENDPOINT) {
+   const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(entry) });
+   if (!r.ok) throw new Error('send');
+  } else if (store) {
+   await store.db.doc('waitlist/' + store.id).set(entry);
+  } else {
+   say('Sign-ups open on the live site soon. This copy is a preview.', true); go.disabled = false; return;
+  }
+  form.hidden = true; $('#done').hidden = false; say('');
+ } catch (err) {
+  say(err && err.code === 'invalid_argument' ? 'This preview only takes sign-ups from people it is shared with as Contributor.' : 'That didn\'t go through. Check your connection and try again.', true);
+  go.disabled = false;
+ }
+});
+</script>
