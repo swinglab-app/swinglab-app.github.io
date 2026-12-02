@@ -50,6 +50,8 @@ h1 b{color:var(--ball)}
 .cue.ok{background:rgba(255,255,255,.95);color:#15803d}
 .cue.fix{background:#fb923c;color:#1a0f05}
 .ex{position:absolute;z-index:3;right:clamp(12px,2vw,24px);top:clamp(12px,2vw,20px);font:600 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#e6edf8;background:rgba(10,18,32,.6);padding:6px 9px;border-radius:999px}
+a.ex{text-decoration:none;border:1px solid rgba(255,255,255,.28)}
+a.ex:hover,a.ex:focus-visible{background:rgba(10,18,32,.85);border-color:#d7f24b;color:#fff}
 .coach{background:#0d1d38;border-top:1px solid rgba(255,255,255,.08)}
 .coach .wrap{display:grid;grid-template-columns:auto minmax(0,1.6fr) minmax(0,.9fr);gap:clamp(16px,3vw,40px);align-items:center;padding-block:22px}
 @media(max-width:860px){.coach .wrap{grid-template-columns:minmax(0,1fr);gap:14px}}
@@ -156,7 +158,7 @@ footer{border-top:1px solid var(--rule);padding-block:22px;color:var(--muted);fo
   <span class="cue ok" style="left:44.3%;top:43.2%">✓ Contact out in front</span>
   <span class="cue ok" style="left:39.7%;top:54.8%">✓ Full arm extension</span>
   <span class="cue fix" style="left:35.6%;top:73.6%">Front knee 15° · bend to 30°</span>
-  <span class="ex">Example analysis</span>
+  <a class="ex" href="report/" target="_blank" rel="noopener" aria-label="Example analysis: open a full sample session report">Example analysis &rarr;</a>
   <span class="chip" style="left:59.8%;top:34.5%"><b>58 mph</b> · tracked</span>
   <div class="copy">
    <h1>Swing <b>Lab</b></h1>
