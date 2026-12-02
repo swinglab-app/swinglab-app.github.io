@@ -89,6 +89,8 @@ h2{font-size:clamp(34px,4.4vw,50px);font-weight:800}
 .three h3{font-size:26px;margin-bottom:6px}
 .three p{margin:0;color:var(--muted)}
 .feat{padding-top:16px;border-top:2px solid var(--ink)}
+.feat .cam svg{width:140px;height:auto;display:block;margin-bottom:10px;color:var(--ink)}
+.feat .camt{font-weight:600;color:var(--ink);margin:0 0 6px}
 .step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
 .step span{font:800 30px/1 var(--display);color:var(--muted);grid-row:span 2}
 .band{background:var(--soft)}
@@ -180,9 +182,9 @@ footer{border-top:1px solid var(--rule);padding-block:22px;color:var(--muted);fo
   <div class="wrap">
    <div class="lead"><h2>What you get</h2><p>Tennis and pickleball. No sensors, just the phone you already have.</p></div>
    <div class="three">
-    <div class="feat"><h3>Rally</h3><p>Bounces called in or out, and &ldquo;too close to call&rdquo; when the camera can&rsquo;t tell. Plus ball speed and a shot map of where every ball landed.</p></div>
-    <div class="feat"><h3>Technique</h3><p>Your swing scored stroke by stroke, with the one fix that matters most.</p></div>
-    <div class="feat"><h3>Live coach</h3><p>Swing in front of your phone and hear which of five steps to fix, right after each swing.</p></div>
+    <div class="feat"><div class="cam"><svg viewBox="0 0 120 92" role="img" aria-label="From above: the phone is on the back fence behind the player, looking over the court"><polygon points="60,82 30,11 90,11" fill="#d6f04a" opacity=".22"/><rect x="30" y="10" width="60" height="64" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="24" y1="10" x2="96" y2="10" stroke="currentColor" stroke-width="3"/><line x1="30" y1="42" x2="90" y2="42" stroke="currentColor" stroke-width="1"/><line x1="60" y1="10" x2="60" y2="42" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="68" r="5" fill="currentColor"/><rect x="55" y="80" width="10" height="7" rx="1.5" fill="#d6f04a" stroke="#0f1a2b" stroke-width="1"/><text x="98" y="13" font-size="8" fill="currentColor">net</text><text x="70" y="88" font-size="8" fill="currentColor">phone</text></svg></div><h3>Rally</h3><p class="camt">Camera behind you, on the back fence.</p><p>Bounces called in or out, and &ldquo;too close to call&rdquo; when the camera can&rsquo;t tell. Plus ball speed and a shot map of where every ball landed.</p></div>
+    <div class="feat"><div class="cam"><svg viewBox="0 0 120 92" role="img" aria-label="From above: the phone is 3 to 4 metres to the player's side, so it sees the player side-on"><line x1="8" y1="10" x2="112" y2="10" stroke="currentColor" stroke-width="3"/><text x="8" y="22" font-size="8" fill="currentColor">net</text><polygon points="98,50 54,28 54,72" fill="#d6f04a" opacity=".22"/><circle cx="40" cy="50" r="6" fill="currentColor"/><path d="M40 43 L40 32 M36 36 L40 31 L44 36" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="96" y="44" width="7" height="12" rx="1.5" fill="#d6f04a" stroke="#0f1a2b" stroke-width="1"/><text x="85" y="40" font-size="8" fill="currentColor">phone</text></svg></div><h3>Technique</h3><p class="camt">Camera beside you: you stand side-on, 3–5 m away. Recorded, then analyzed.</p><p>Your swing scored stroke by stroke, with the one fix that matters most.</p></div>
+    <div class="feat"><div class="cam"><svg viewBox="0 0 120 92" role="img" aria-label="From above: the phone is 3 to 4 metres to the player's side, so it sees the player side-on"><line x1="8" y1="10" x2="112" y2="10" stroke="currentColor" stroke-width="3"/><text x="8" y="22" font-size="8" fill="currentColor">net</text><polygon points="98,50 54,28 54,72" fill="#d6f04a" opacity=".22"/><circle cx="40" cy="50" r="6" fill="currentColor"/><path d="M40 43 L40 32 M36 36 L40 31 L44 36" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="96" y="44" width="7" height="12" rx="1.5" fill="#d6f04a" stroke="#0f1a2b" stroke-width="1"/><text x="85" y="40" font-size="8" fill="currentColor">phone</text></svg></div><h3>Live coach</h3><p class="camt">Camera beside you, like Technique: side-on, 3–4 m away. Live, as you swing.</p><p>For beginners and warm-ups: practise one of five steps at a time, forehand or backhand. After each swing you hear if it was right; four good swings out of five move you on.</p></div>
    </div>
   </div>
  </section>
@@ -219,7 +221,7 @@ footer{border-top:1px solid var(--rule);padding-block:22px;color:var(--muted);fo
   <div class="wrap">
    <div class="lead"><h2>How it works</h2></div>
    <ol class="three">
-    <li class="step"><span>1</span><h3>Set up</h3><p>Phone on the back fence, about 2.5 m (8 ft) high, for rallies. Side-on for technique and the live coach.</p></li>
+    <li class="step"><span>1</span><h3>Set up</h3><p>Rally: phone behind you on the back fence, about 2.5 m (8 ft) high. Technique and live coach: phone beside you, so it sees you side-on, 3–5 m away, not facing it.</p></li>
     <li class="step"><span>2</span><h3>Play</h3><p>Rally, drill or play a set. Record in the app or upload a clip.</p></li>
     <li class="step"><span>3</span><h3>Review and share</h3><p>Calls, map, speed and what to fix first. Send friends a link to watch it. Video stays on your phone unless you share it.</p></li>
    </ol>
