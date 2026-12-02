@@ -106,7 +106,6 @@ h2{font-size:clamp(34px,4.4vw,50px);font-weight:800}
 @media(max-width:760px){.tech ul{grid-template-columns:minmax(0,1fr)}}
 .tech li b{display:block;color:#fff}
 .tech li span{color:#b9c6dc;max-width:50ch;display:block}
-.tech .credit{margin:20px 0 0;font-size:14px;color:#8fa0bd;max-width:80ch}
 
 /* form */
 .join .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start}
@@ -201,16 +200,15 @@ footer{border-top:1px solid var(--rule);padding-block:22px;color:var(--muted);fo
     <div><h3>Coaches the fix</h3><p>Each swing is scored against target ranges for its stroke, then turned into one plain next step.</p></div>
    </div>
    <div class="tech">
-    <h3>Built on current computer-vision research</h3>
+    <h3>Built with modern AI</h3>
     <ul>
-     <li><b>Ball tracking: WASB (BMVC 2023)</b><span>A 2023 research model for small, fast sports balls. In its paper it outperformed earlier trackers such as TrackNetV2 across five sports, tennis included.</span></li>
-     <li><b>Body tracking: Google MediaPipe Pose</b><span>BlazePose finds 33 body points in 3D, frame by frame, fast enough to run live on a phone.</span></li>
-     <li><b>Hit and bounce detection: our own neural network</b><span>Trained on hand-labeled hits and bounces from a public tennis broadcast dataset. It reads the ball's path around each moment to tell a hit from a bounce.</span></li>
+     <li><b>Deep learning for the ball</b><span>A neural network from recent sports-vision research finds small, fast, blurred balls that older trackers miss.</span></li>
+     <li><b>AI pose tracking</b><span>A machine learning model maps 33 points of your body in 3D, frame by frame, fast enough to coach you live.</span></li>
+     <li><b>Our own hit and bounce model</b><span>Trained on hand-labeled tennis hits and bounces. It reads the ball's path to tell a hit from a bounce.</span></li>
      <li><b>Court geometry and 3D camera calibration</b><span>The court lines give the camera's position, so bounces land on a real court map in metres and ball speed is measured on the real court, not in pixels.</span></li>
-     <li><b>All on your phone</b><span>The networks run in WebAssembly with ONNX Runtime, on your phone's own processor. No cloud GPU, and no upload needed to analyze a video.</span></li>
+     <li><b>On-device AI</b><span>Every model runs on your phone's own processor. No cloud, and no upload needed to analyze a video.</span></li>
      <li><b>Honest about limits</b><span>When the camera can't be sure, Swing Lab says &ldquo;too close to call&rdquo; or shows speed as an estimate (&asymp;) instead of guessing.</span></li>
     </ul>
-    <p class="credit">Credits: WASB &copy; 2023 NTT Communications (MIT licence). MediaPipe &copy; Google (Apache 2.0). ONNX Runtime &copy; Microsoft (MIT licence). TrackNet tennis dataset, Huang et al. 2019.</p>
    </div>
   </div>
  </section>
